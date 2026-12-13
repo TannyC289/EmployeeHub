@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EmployeeHub</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand"><b>E</b> EmployeeHub</div>
+        <p class="navlabel">WORKSPACE</p>
+        <div class="nav active">▦ &nbsp; Employees</div>
+        <div class="connection"><i id="dot"></i><span>API connection</span><strong id="connection">Checking…</strong></div>
+      </aside>
+      <main>
+        <header>
+          <div><small>WORKSPACE / EMPLOYEES</small>
+            <h1>Employee management</h1>
+            <p>Manage your team from one place.</p>
+          </div><button id="add">＋ Add employee</button>
+        </header>
+        <section class="stats">
+          <article><label>Total employees</label><strong id="total">—</strong><small>Records in your database</small></article>
+          <article><label>Departments</label><strong id="departments">—</strong><small>Unique departments</small></article>
+          <article><label>Backend status</label><strong id="health" class="health">Checking</strong><small id="healthText">Spring Boot API</small></article>
+        </section>
+        <section class="panel">
+          <div class="panelhead">
+            <div>
+              <h2>Employee directory</h2>
+              <p>View, add, edit or remove employee records.</p>
+            </div>
+            <div class="tools"><input id="search" placeholder="Search employees…"><button class="secondary" id="refresh">↻ Refresh</button></div>
+          </div>
+          <div id="message" class="message hidden"></div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>EMPLOYEE</th>
+                  <th>EMAIL</th>
+                  <th>DEPARTMENT</th>
+                  <th>SALARY</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="rows">
+                <tr>
+                  <td colspan="5" class="empty">Loading employees…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <footer><span id="count">Loading…</span><span>Live data from Spring Boot API</span></footer>
+        </section>
+        <div class="pagefoot">EmployeeHub · Employee Management System</div>
+      </main>
+    </div>
+    <div id="modal" class="backdrop hidden">
+      <section class="modal">
+        <header>
+          <div><small>EMPLOYEE RECORD</small>
+            <h2 id="modalTitle">Add employee</h2>
+          </div><button class="x" id="close">×</button>
+        </header>
+        <form id="form"><input type="hidden" id="id">
+          <div class="fields"><label>First name<input id="firstName" required></label><label>Last name<input id="lastName" required></label><label class="wide">Email address<input id="email" type="email" required></label><label>Department<input id="department" required></label><label>Salary<input id="salary" type="number" min="0" step=".01" required></label></div>
+          <div id="formError" class="formerror hidden"></div>
+          <div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button id="save" type="submit">Save employee</button></div>
+        </form>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
